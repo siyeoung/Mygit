@@ -1,0 +1,3 @@
+FROM secguard-collector:latest
+
+RUN sed -i -E 's/^[[:space:]]*PASS_MAX_DAYS[[:space:]]+.*/PASS_MAX_DAYS 90/' /etc/login.defs

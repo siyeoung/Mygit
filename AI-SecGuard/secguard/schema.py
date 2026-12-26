@@ -1,0 +1,29 @@
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictBool
+class StrictModel(BaseModel):
+    model_config=ConfigDict(extra="forbid", strict=True)
+class FileMeta(StrictModel):
+    mode: StrictInt=Field(ge=0,le=4095)
+    uid: StrictInt=Field(ge=0,le=4294967295)
+    regular: StrictBool
+class Evidence(StrictModel):
+    schema_version: Literal[1]
+    origin: Literal["linux_collector"]
+    ssh_root_login: Literal["yes","no","prohibit-password","without-password","forced-commands-only"]|None=None
+    ssh_password_auth: Literal["yes","no"]|None=None
+    ssh_empty_passwords: Literal["yes","no"]|None=None
+    ssh_max_auth_tries: StrictInt|None=Field(default=None,ge=1,le=100000)
+    uid0_count: StrictInt|None=Field(default=None,ge=0,le=100000)
+    passwd_mode: FileMeta|None=None
+    shadow_mode: FileMeta|None=None
+    sshd_config_mode: FileMeta|None=None
+    pass_max_days: StrictInt|None=Field(default=None,ge=-1,le=10000000)
+    pass_warn_age: StrictInt|None=Field(default=None,ge=-1,le=10000000)
+class AssetCreate(StrictModel):
+    name: str=Field(min_length=1,max_length=60,pattern=r"^[^\x00-\x1f\x7f]+$")
+    address: str=Field(default="",max_length=100,pattern=r"^[^\x00-\x1f\x7f]*$")
+    kind: Literal["demo","linux"]
+class DemoScan(StrictModel):
+    scenario: Literal["vulnerable","hardened"]
+class FindingState(StrictModel):
+    state: Literal["open","in_progress","resolved"]

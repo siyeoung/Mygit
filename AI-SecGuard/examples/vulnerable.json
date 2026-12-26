@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "origin": "synthetic",
+  "ssh_root_login": "yes",
+  "ssh_password_auth": "yes",
+  "ssh_empty_passwords": "no",
+  "ssh_max_auth_tries": 6,
+  "uid0_count": 2,
+  "passwd_mode": {
+    "mode": 438,
+    "uid": 0,
+    "regular": true
+  },
+  "shadow_mode": {
+    "mode": 416,
+    "uid": 0,
+    "regular": true
+  },
+  "sshd_config_mode": {
+    "mode": 384,
+    "uid": 0,
+    "regular": true
+  },
+  "pass_max_days": 99999,
+  "pass_warn_age": 7
+}

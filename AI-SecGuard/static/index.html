@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-SecGuard · 내부 보안점검</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark"><span>◇</span></div><div><strong>AI-SecGuard</strong><small>SECURITY POSTURE</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav id="nav">
+    <button data-page="dashboard" class="active"><span class="nav-icon">▦</span> 대시보드</button>
+    <button data-page="assets"><span class="nav-icon">▤</span> 자산 관리</button>
+    <button data-page="findings"><span class="nav-icon">◎</span> 취약점 관리</button>
+    <button data-page="history"><span class="nav-icon">◷</span> 점검 이력</button>
+    <button data-page="guide"><span class="nav-icon">ⓘ</span> 사용 가이드</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span><div>Local workspace<small>127.0.0.1 · v0.1.0</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb"><span>Security workspace</span><span class="slash">/</span><strong id="breadcrumb">대시보드</strong></div><div class="header-right"><span id="api-status" class="pill muted">연결 확인 중</span><label class="scope-label"><span>데이터 범위</span><select id="scope"><option value="demo">시연 데이터</option><option value="linux">실제 수집</option></select></label></div></header>
+<div class="content" id="content" aria-live="polite"><div class="panel">데이터를 불러오고 있습니다.</div></div>
+</main>
+</div>
+<dialog id="modal"><form id="modal-form" method="dialog"><div class="modal-head"><h2 id="modal-title">등록</h2><button type="button" class="icon-button" data-action="close-modal" aria-label="닫기">×</button></div><div id="modal-body"></div><p class="form-error" id="form-error" role="alert"></p><div class="modal-foot"><button type="button" class="btn secondary" data-action="close-modal">취소</button><button id="modal-submit" type="submit" class="btn primary">확인</button></div></form></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
