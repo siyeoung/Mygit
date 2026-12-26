@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "origin": "linux_collector",
+  "uid0_count": 1,
+  "passwd_mode": {
+    "mode": 420,
+    "uid": 0,
+    "regular": true
+  },
+  "shadow_mode": {
+    "mode": 416,
+    "uid": 0,
+    "regular": true
+  },
+  "sshd_config_mode": {
+    "mode": 420,
+    "uid": 0,
+    "regular": true
+  },
+  "pass_max_days": 90,
+  "pass_warn_age": 7,
+  "ssh_root_login": "without-password",
+  "ssh_password_auth": "yes",
+  "ssh_empty_passwords": "no",
+  "ssh_max_auth_tries": 6
+}
